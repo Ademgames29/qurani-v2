@@ -1,0 +1,25 @@
+name: Build iOS IPA with WidgetKit Home-Screen Widgets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build unsigned iOS IPA + WidgetKit Extension
+        run: |
+          cd ios-project
+          chmod +x build-ios.sh
+          ./build-ios.sh
+
+      - name: Upload Qurani-unsigned.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Qurani-iOS-Widgets-IPA
+          path: ios-project/Qurani-unsigned.ipa
