@@ -1,0 +1,22 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Qurani iOS Unsigned IPA + WidgetKit
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build unsigned IPA + WidgetKit
+        script: |
+          cd ios-project
+          chmod +x build-ios.sh
+          ./build-ios.sh
+      - name: Generate SHA-256 checksum
+        script: |
+          IPA_PATH="$(find ios-project -maxdepth 3 -name '*.ipa' | head -n 1)"
+          if [ -n "$IPA_PATH" ]; then
+            shasum -a 256 "$IPA_PATH" > "${IPA_PATH}.sha256"
+          fi
+    artifacts:
+      - ios-project/*.ipa
+      - ios-project/build/*.ipa
+      - ios-project/**/*.ipa.sha256
