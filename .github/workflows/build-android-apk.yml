@@ -20,6 +20,15 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        continue-on-error: true
+
+      - name: Accept all Android SDK licenses
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          CMDLINE="$(find "$SDK_DIR/cmdline-tools" -maxdepth 2 -name sdkmanager 2>/dev/null | head -n 1)"
+          if [ -n "$CMDLINE" ]; then
+            yes | "$CMDLINE" --sdk_root="$SDK_DIR" --licenses >/dev/null || true
+          fi
 
       - name: Optional custom keystore from GitHub Secrets
         env:
@@ -58,7 +67,7 @@ jobs:
       - name: Upload qurani-android.apk artifact
         uses: actions/upload-artifact@v4
         with:
-          name: qurani-android.apk
+          name: qurani-android-apk
           path: |
             android-project/qurani-android.apk
             android-project/qurani-android.apk.sha256
