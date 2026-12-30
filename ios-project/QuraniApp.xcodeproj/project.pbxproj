@@ -1,0 +1,417 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		111111111111111111110001 /* QuraniApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220001 /* QuraniApp.swift */; };
+		111111111111111111110002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220002 /* ContentView.swift */; };
+		111111111111111111110021 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220021 /* NotificationManager.swift */; };
+		111111111111111111110003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220003 /* Assets.xcassets */; };
+		111111111111111111110004 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220004 /* www */; };
+		111111111111111111110010 /* QuraniWidgetsExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 222222222222222222220010 /* QuraniWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		111111111111111111110011 /* SharedWidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220011 /* SharedWidgetStore.swift */; };
+		111111111111111111110012 /* QuraniWidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220012 /* QuraniWidgetIntents.swift */; };
+		111111111111111111110013 /* KhatmaProgressWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220013 /* KhatmaProgressWidget.swift */; };
+		111111111111111111110014 /* DailyVerseWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220014 /* DailyVerseWidget.swift */; };
+		111111111111111111110015 /* TasbihWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220015 /* TasbihWidget.swift */; };
+		111111111111111111110016 /* QuraniWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 222222222222222222220016 /* QuraniWidgetsBundle.swift */; };
+		111111111111111111110017 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 222222222222222222220018 /* WidgetKit.framework */; };
+		111111111111111111110018 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 222222222222222222220019 /* SwiftUI.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AAAA11111111111111110001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 888888888888888888880001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 555555555555555555550002;
+			remoteInfo = QuraniWidgetsExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BBBB11111111111111110001 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				111111111111111111110010 /* QuraniWidgetsExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		222222222222222222220000 /* QuraniApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QuraniApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		222222222222222222220001 /* QuraniApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuraniApp.swift; sourceTree = "<group>"; };
+		222222222222222222220002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		222222222222222222220021 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		222222222222222222220003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		222222222222222222220004 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = www; sourceTree = "<group>"; };
+		222222222222222222220005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		222222222222222222220006 /* QuraniApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuraniApp.entitlements; sourceTree = "<group>"; };
+		222222222222222222220010 /* QuraniWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = QuraniWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		222222222222222222220011 /* SharedWidgetStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedWidgetStore.swift; sourceTree = "<group>"; };
+		222222222222222222220012 /* QuraniWidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuraniWidgetIntents.swift; sourceTree = "<group>"; };
+		222222222222222222220013 /* KhatmaProgressWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KhatmaProgressWidget.swift; sourceTree = "<group>"; };
+		222222222222222222220014 /* DailyVerseWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyVerseWidget.swift; sourceTree = "<group>"; };
+		222222222222222222220015 /* TasbihWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbihWidget.swift; sourceTree = "<group>"; };
+		222222222222222222220016 /* QuraniWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuraniWidgetsBundle.swift; sourceTree = "<group>"; };
+		222222222222222222220017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		222222222222222222220020 /* QuraniWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = QuraniWidgets.entitlements; sourceTree = "<group>"; };
+		222222222222222222220018 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		222222222222222222220019 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		333333333333333333330001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		333333333333333333330002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				111111111111111111110017 /* WidgetKit.framework in Frameworks */,
+				111111111111111111110018 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		444444444444444444440000 = {
+			isa = PBXGroup;
+			children = (
+				444444444444444444440001 /* QuraniApp */,
+				444444444444444444440003 /* QuraniWidgets */,
+				444444444444444444440004 /* Frameworks */,
+				444444444444444444440002 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		444444444444444444440001 /* QuraniApp */ = {
+			isa = PBXGroup;
+			children = (
+				222222222222222222220001 /* QuraniApp.swift */,
+				222222222222222222220002 /* ContentView.swift */,
+				222222222222222222220021 /* NotificationManager.swift */,
+				222222222222222222220003 /* Assets.xcassets */,
+				222222222222222222220004 /* www */,
+				222222222222222222220005 /* Info.plist */,
+				222222222222222222220006 /* QuraniApp.entitlements */,
+			);
+			path = QuraniApp;
+			sourceTree = "<group>";
+		};
+		444444444444444444440003 /* QuraniWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				222222222222222222220011 /* SharedWidgetStore.swift */,
+				222222222222222222220012 /* QuraniWidgetIntents.swift */,
+				222222222222222222220013 /* KhatmaProgressWidget.swift */,
+				222222222222222222220014 /* DailyVerseWidget.swift */,
+				222222222222222222220015 /* TasbihWidget.swift */,
+				222222222222222222220016 /* QuraniWidgetsBundle.swift */,
+				222222222222222222220017 /* Info.plist */,
+				222222222222222222220020 /* QuraniWidgets.entitlements */,
+			);
+			path = QuraniWidgets;
+			sourceTree = "<group>";
+		};
+		444444444444444444440004 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				222222222222222222220018 /* WidgetKit.framework */,
+				222222222222222222220019 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		444444444444444444440002 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				222222222222222222220000 /* QuraniApp.app */,
+				222222222222222222220010 /* QuraniWidgetsExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		555555555555555555550001 /* QuraniApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 777777777777777777770002 /* Build configuration list for PBXNativeTarget "QuraniApp" */;
+			buildPhases = (
+				666666666666666666660001 /* Sources */,
+				333333333333333333330001 /* Frameworks */,
+				666666666666666666660002 /* Resources */,
+				BBBB11111111111111110001 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CCCC11111111111111110001 /* PBXTargetDependency */,
+			);
+			name = QuraniApp;
+			productName = QuraniApp;
+			productReference = 222222222222222222220000 /* QuraniApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		555555555555555555550002 /* QuraniWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 777777777777777777770003 /* Build configuration list for PBXNativeTarget "QuraniWidgetsExtension" */;
+			buildPhases = (
+				666666666666666666660003 /* Sources */,
+				333333333333333333330002 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QuraniWidgetsExtension;
+			productName = QuraniWidgetsExtension;
+			productReference = 222222222222222222220010 /* QuraniWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		888888888888888888880001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 777777777777777777770001 /* Build configuration list for PBXProject "QuraniApp" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ar;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ar,
+				en,
+				Base,
+			);
+			mainGroup = 444444444444444444440000;
+			productRefGroup = 444444444444444444440002 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				555555555555555555550001 /* QuraniApp */,
+				555555555555555555550002 /* QuraniWidgetsExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		666666666666666666660002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				111111111111111111110003 /* Assets.xcassets in Resources */,
+				111111111111111111110004 /* www in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		666666666666666666660001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				111111111111111111110001 /* QuraniApp.swift in Sources */,
+				111111111111111111110002 /* ContentView.swift in Sources */,
+				111111111111111111110021 /* NotificationManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		666666666666666666660003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				111111111111111111110011 /* SharedWidgetStore.swift in Sources */,
+				111111111111111111110012 /* QuraniWidgetIntents.swift in Sources */,
+				111111111111111111110013 /* KhatmaProgressWidget.swift in Sources */,
+				111111111111111111110014 /* DailyVerseWidget.swift in Sources */,
+				111111111111111111110015 /* TasbihWidget.swift in Sources */,
+				111111111111111111110016 /* QuraniWidgetsBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CCCC11111111111111110001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 555555555555555555550002 /* QuraniWidgetsExtension */;
+			targetProxy = AAAA11111111111111110001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		999999999999999999990001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		999999999999999999990002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		999999999999999999990003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = QuraniApp/QuraniApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = QuraniApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qurani.smartlock.app;
+				PRODUCT_NAME = QuraniApp;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		999999999999999999990004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = QuraniApp/QuraniApp.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = QuraniApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qurani.smartlock.app;
+				PRODUCT_NAME = QuraniApp;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		999999999999999999990005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = QuraniWidgets/QuraniWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = QuraniWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qurani.smartlock.app.widgets;
+				PRODUCT_NAME = QuraniWidgetsExtension;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		999999999999999999990006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = QuraniWidgets/QuraniWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				INFOPLIST_FILE = QuraniWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qurani.smartlock.app.widgets;
+				PRODUCT_NAME = QuraniWidgetsExtension;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		777777777777777777770001 /* Build configuration list for PBXProject "QuraniApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				999999999999999999990001 /* Debug */,
+				999999999999999999990002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		777777777777777777770002 /* Build configuration list for PBXNativeTarget "QuraniApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				999999999999999999990003 /* Debug */,
+				999999999999999999990004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		777777777777777777770003 /* Build configuration list for PBXNativeTarget "QuraniWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				999999999999999999990005 /* Debug */,
+				999999999999999999990006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 888888888888888888880001 /* Project object */;
+}

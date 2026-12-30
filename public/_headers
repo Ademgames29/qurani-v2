@@ -1,0 +1,19 @@
+/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /
+
+/manifest.json
+  Content-Type: application/manifest+json; charset=utf-8
+
+/qurani-android.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="qurani-android.apk"
+  Cache-Control: no-store
+
+/qurani-android.apk.sha256
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-store
+
+/*.apk
+  Content-Type: application/vnd.android.package-archive
+  Cache-Control: no-store
