@@ -12,11 +12,7 @@ workflows:
           mkdir -p ios-project/QuraniApp/www
 
           if [ -f package.json ]; then
-            if [ -f package-lock.json ]; then
-              npm ci
-            else
-              npm install
-            fi
+            npm install --no-audit --no-fund --legacy-peer-deps
             npm run build
           fi
 
