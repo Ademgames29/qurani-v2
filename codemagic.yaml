@@ -5,17 +5,50 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Prepare www bundle for QuraniApp
+        script: |
+          set -e
+          rm -rf ios-project/QuraniApp/www
+          mkdir -p ios-project/QuraniApp/www
+
+          if [ -f package.json ]; then
+            if [ -f package-lock.json ]; then
+              npm ci
+            else
+              npm install
+            fi
+            npm run build
+          fi
+
+          if [ -d dist ] && [ -n "$(ls -A dist 2>/dev/null)" ]; then
+            cp -R dist/. ios-project/QuraniApp/www/
+          elif [ -d public ] && [ -n "$(ls -A public 2>/dev/null)" ]; then
+            cp -R public/. ios-project/QuraniApp/www/
+          else
+            echo "ERROR: Neither dist/ nor public/ contains build assets for QuraniApp/www" >&2
+            exit 1
+          fi
+
+          ls -la ios-project/QuraniApp/www
+
       - name: Build unsigned IPA + WidgetKit
         script: |
+          set -e
           cd ios-project
           chmod +x build-ios.sh
           ./build-ios.sh
+
       - name: Generate SHA-256 checksum
         script: |
-          IPA_PATH="$(find ios-project -maxdepth 3 -name '*.ipa' | head -n 1)"
+          set -e
+          IPA_PATH="$(find ios-project -maxdepth 4 -name '*.ipa' | head -n 1)"
           if [ -n "$IPA_PATH" ]; then
             shasum -a 256 "$IPA_PATH" > "${IPA_PATH}.sha256"
+            echo "Checksum generated for: $IPA_PATH"
+          else
+            echo "WARNING: No .ipa file found under ios-project"
           fi
+
     artifacts:
       - ios-project/*.ipa
       - ios-project/build/*.ipa
