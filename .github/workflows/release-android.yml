@@ -1,0 +1,83 @@
+name: Build and Sign Qurani APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Release version name (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+      version_code:
+        description: "Release version code (e.g. 1)"
+        required: true
+        default: "1"
+
+jobs:
+  build-signed-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Decode release keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          mkdir -p android-project/app
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android-project/qurani-release.keystore
+
+      - name: Build release APK with Gradle
+        working-directory: android-project
+        env:
+          KEYSTORE_FILE: qurani-release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_FILE" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+
+      - name: Locate APK, verify signature, and generate latest.json
+        run: |
+          APK_SRC=$(find android-project/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          test -n "$APK_SRC"
+          BUILD_TOOLS=$(ls -d "$ANDROID_SDK_ROOT/build-tools/"* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/apksigner" verify --print-certs "$APK_SRC"
+
+          mkdir -p release-out
+          APK_NAME="qurani-${{ github.event.inputs.version_name }}.apk"
+          cp "$APK_SRC" "release-out/$APK_NAME"
+
+          SHA256=$(sha256sum "release-out/$APK_NAME" | awk '{print $1}')
+          SIZE=$(stat -c%s "release-out/$APK_NAME")
+
+          cat > release-out/latest.json <<EOF
+          {
+            "versionName": "${{ github.event.inputs.version_name }}",
+            "versionCode": ${{ github.event.inputs.version_code }},
+            "apk": "/releases/android/$APK_NAME",
+            "sha256": "$SHA256",
+            "sizeBytes": $SIZE,
+            "updatedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qurani-android-release
+          path: release-out/
+          if-no-files-found: error
