@@ -1,0 +1,6 @@
+{
+  "name": "قرآني — رفيق الختمة والقفل الذكي",
+  "description": "تطبيق ذكي يربط استخدام الجوال وتصفح التطبيقات بورد قرآني متسلسل مع مؤقت قراءة وتفسير يومي حتى التختيم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
