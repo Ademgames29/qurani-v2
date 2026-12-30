@@ -7,10 +7,15 @@ on:
 
 jobs:
   build-ipa:
-    runs-on: macos-latest
+    runs-on: macos-14
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Select Xcode version
+        run: |
+          sudo xcode-select -switch /Applications/Xcode.app/Contents/Developer || true
+          xcodebuild -version
 
       - name: Build unsigned iOS IPA + WidgetKit Extension
         run: |
@@ -18,8 +23,26 @@ jobs:
           chmod +x build-ios.sh
           ./build-ios.sh
 
-      - name: Upload Qurani-unsigned.ipa artifact
+      - name: Publish iOS IPA summary
+        run: |
+          IPA_PATH="$(find ios-project -maxdepth 3 -name '*.ipa' | head -n 1)"
+          if [ -n "$IPA_PATH" ]; then
+            SHA_VAL="$(shasum -a 256 "$IPA_PATH" | awk '{print $1}')"
+            SIZE_BYTES="$(stat -f%z "$IPA_PATH")"
+            {
+              echo "### Qurani iOS IPA Built Successfully"
+              echo "- **File:** \`$(basename "$IPA_PATH")\`"
+              echo "- **Size:** \`${SIZE_BYTES}\` bytes"
+              echo "- **SHA-256:** \`${SHA_VAL}\`"
+              echo ""
+              echo "Upload the IPA alongside \`qurani-android.apk\`, \`qurani-android.apk.sha256\`, and \`index.html\` to Netlify."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload qurani-ios.ipa artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Qurani-iOS-Widgets-IPA
-          path: ios-project/Qurani-unsigned.ipa
+          name: qurani-ios-ipa
+          path: |
+            ios-project/*.ipa
+            ios-project/build/*.ipa
