@@ -1,0 +1,5 @@
+﻿work/
+extracted-project/
+outputs/
+*.keystore
+*.jks

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_khatma_desc">متابعة تقدم الختمة</string>
+    <string name="widget_verse_desc">عرض الآية الحالية</string>
+    <string name="widget_tasbih_desc">عداد التسبيح</string>
+    <string name="widget_lock_desc">عرض مؤقت القراءة</string>
+</resources>

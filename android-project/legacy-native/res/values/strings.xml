@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قرآني</string>
+    <string name="widget_khatma_desc">متابعة نسبة الختمة والآيات المقروءة مع زر +1 آية مباشر</string>
+    <string name="widget_verse_desc">آية اليوم بالرسم العثماني مع مقتطف من التفسير الميسر</string>
+    <string name="widget_tasbih_desc">مسبحة تفاعلية على الشاشة الرئيسية مع زر تسبيح وتصفير</string>
+    <string name="widget_lock_desc">عداد قفل القراءة التلقائي مع زر قفل فوري</string>
+</resources>

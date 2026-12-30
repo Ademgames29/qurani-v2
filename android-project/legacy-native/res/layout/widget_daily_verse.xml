@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_emerald"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:layoutDirection="rtl"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:id="@+id/tv_surah"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="سورة الفاتحة · آية 1"
+        android:textColor="#E5C682"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_verse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:maxLines="3"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/tv_tafsir"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="اضغط لفتح التفسير الميسر والاستماع للتلاوة"
+        android:textColor="#B5CEC3"
+        android:textSize="10sp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:gravity="center" />
+</LinearLayout>

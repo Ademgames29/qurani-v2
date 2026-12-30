@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">قرآني</string>
+    <string name="title_activity_main">قرآني</string>
+    <string name="package_name">com.qurani.smartlock.app</string>
+    <string name="custom_url_scheme">com.qurani.smartlock.app</string>
+</resources>
