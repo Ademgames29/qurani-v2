@@ -42,15 +42,19 @@ jobs:
             fi
           fi
 
-      - name: Guard missing Capacitor project directory in settings
+      - name: Guard missing Capacitor project references for standalone build
         run: |
           ANDROID_DIR="${{ steps.locate_android.outputs.dir }}"
           CAP_DIR="node_modules/@capacitor/android/capacitor"
           if [ ! -d "$CAP_DIR" ]; then
-            echo "Capacitor directory not found at $CAP_DIR; stripping :capacitor-android include for this build."
-            for f in "$ANDROID_DIR/settings.gradle" "$ANDROID_DIR/capacitor.settings.gradle"; do
+            echo "Capacitor SDK not in node_modules; stripping :capacitor-android references for this run."
+            for f in \
+              "$ANDROID_DIR/settings.gradle" \
+              "$ANDROID_DIR/capacitor.settings.gradle" \
+              "$ANDROID_DIR/app/build.gradle" \
+              "$ANDROID_DIR/app/capacitor.build.gradle"; do
               if [ -f "$f" ]; then
-                sed -i '/capacitor-android/d' "$f"
+                sed -i '/capacitor-android/d; /capacitor\.build\.gradle/d' "$f"
               fi
             done
           fi
